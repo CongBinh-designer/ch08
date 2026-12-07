@@ -6,11 +6,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import murach.business.User;
-import murach.data.UserDB;
 import murach.data.UserIO;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -39,7 +37,6 @@ public class EmailListServlet extends HttpServlet {
 
             // store data in User object and save User object in database
             User user = new User(firstName, lastName, email);
-            UserDB.insert(user);
             
             // set User object in request object and set URL
             session.setAttribute("user", user);
